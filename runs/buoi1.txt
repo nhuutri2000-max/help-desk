@@ -1,0 +1,82 @@
+HTJ HELPDESK AGENT - LAB BUỔI 1 (KẾT QUẢ CHẠY 3 CÂU HỎI MẪU)
+Cấu hình Agent: max_steps=5, cơ chế chống lặp s1_04=seen_actions
+
+================================================================================
+KỊCH BẢN 1: Tra cứu đơn hàng có thật (check_order)
+================================================================================
+Câu hỏi: Chào HTJ, kiểm tra giúp mình đơn hàng HTJ-2026-001 với SĐT 0901234567 hiện đang ở trạng thái nào và bao giờ giao?
+IntentSchema: {"intent": "check_order", "order_id": "HTJ-2026-001", "phone": "0901234567"}
+steps_used / max_steps: 2 / 5
+stopped_reason: completed
+
+Chi tiết từng bước (Trace):
+  - Step 1: action=tool_call | status=executed | Tool=lookup_order | Normalized Args={"order_id": "HTJ-2026-001", "phone": "0901234567"} | duplicate_blocked=False | Result=found=True, count=1
+  - Step 2: action=final_answer | status=completed | Tool=None (final_answer) | Normalized Args=None | duplicate_blocked=False | Result=Đã tổng hợp câu trả lời tiếng Việt.
+
+Seen Actions:
+  1. ('lookup_order', '{"order_id": "HTJ-2026-001", "phone": "0901234567"}')
+
+Câu trả lời hoàn chỉnh:
+Thông tin đơn hàng HTJ:
+- Đơn hàng HTJ-2026-001 (Khách hàng: Nguyễn Minh Anh, SĐT: 0901234567):
+  • Sản phẩm: Nhẫn cầu hôn Solitaire Kim cương GIA 0.70 carat Vàng trắng 18K (SKU: HTJ-RING-SOL-070, Mã GIA: GIA-6482910412)
+  • Trạng thái: Đang chế tác ổ nhẫn | Dự kiến giao/nhận: 2026-12-20
+  • Tổng giá trị: 98.500.000 VNĐ | Đã thanh toán/cọc: 30.000.000 VNĐ
+  • Ghi chú: Khắc tên bên trong lòng nhẫn, kiểm tra chuẩn size 11 trước khi giao.
+
+================================================================================
+KỊCH BẢN 2: Tra cứu tồn kho có thật (check_inventory)
+================================================================================
+Câu hỏi: Shop ơi hiện bên mình còn viên kim cương tự nhiên 0.50 carat nước D kiểm định GIA hoặc nhẫn cầu hôn Solitaire nào sẵn hàng không?
+IntentSchema: {"intent": "check_inventory", "order_id": null, "phone": null}
+steps_used / max_steps: 3 / 5
+stopped_reason: completed
+
+Chi tiết từng bước (Trace):
+  - Step 1: action=tool_call | status=executed | Tool=lookup_inventory | Normalized Args={"keyword": "kim cương 0.50 carat nước D"} | duplicate_blocked=False | Result=found=True, count=2
+  - Step 2: action=tool_call | status=executed | Tool=lookup_inventory | Normalized Args={"keyword": "nhẫn cầu hôn solitaire"} | duplicate_blocked=False | Result=found=True, count=2
+  - Step 3: action=final_answer | status=completed | Tool=None (final_answer) | Normalized Args=None | duplicate_blocked=False | Result=Đã tổng hợp câu trả lời tiếng Việt.
+
+Seen Actions:
+  1. ('lookup_inventory', '{"keyword": "kim cương 0.50 carat nước D"}')
+  2. ('lookup_inventory', '{"keyword": "nhẫn cầu hôn solitaire"}')
+
+Câu trả lời hoàn chỉnh:
+Thông tin tồn kho & sản phẩm HTJ:
+- Tìm thấy 3 sản phẩm phù hợp tại HTJ:
+  • Kim cương rời tự nhiên GIA 0.50 carat Nước D VVS1 (SKU: HTJ-DIA-050-D)
+    Thông số 4C: 0.50ct | Nước D | VVS1 | Giác cắt Excellent | GIA: GIA-6482910345
+    Giá bán: 68.000.000 VNĐ | Còn 3 sản phẩm | Showroom: HTJ Flagship Quận 1, TP.HCM
+  • Nhẫn cầu hôn Solitaire Kim cương GIA 0.50 carat Nước D VVS2 (SKU: HTJ-RING-SOL-050)
+    Thông số 4C: 0.50ct | Nước D | VVS2 | Giác cắt Excellent | GIA: GIA-6510293847
+    Giá bán: 76.000.000 VNĐ | Còn 1 sản phẩm | Showroom: HTJ Hoàn Kiếm, Hà Nội
+  • Nhẫn cầu hôn Solitaire Kim cương GIA 0.70 carat Vàng trắng 18K (SKU: HTJ-RING-SOL-070)
+    Thông số 4C: 0.70ct | Nước E | VVS2 | Giác cắt Excellent | GIA: GIA-6482910412
+    Giá bán: 98.500.000 VNĐ | Còn 2 sản phẩm | Showroom: HTJ Flagship Quận 1, TP.HCM
+
+================================================================================
+KỊCH BẢN 3: Tra cứu kết hợp nhiều bước & không có dữ liệu tồn kho (check_order + check_inventory)
+================================================================================
+Câu hỏi: Kiểm tra giúp anh đơn HTJ-2026-002 của số 0912345678, đồng thời xem showroom có sẵn viên kim cương 3.00 carat nước D độ tinh khiết IF không?
+IntentSchema: {"intent": "check_order", "order_id": "HTJ-2026-002", "phone": "0912345678"}
+steps_used / max_steps: 3 / 5
+stopped_reason: completed
+
+Chi tiết từng bước (Trace):
+  - Step 1: action=tool_call | status=executed | Tool=lookup_order | Normalized Args={"order_id": "HTJ-2026-002", "phone": "0912345678"} | duplicate_blocked=False | Result=found=True, count=1
+  - Step 2: action=tool_call | status=executed | Tool=lookup_inventory | Normalized Args={"keyword": "kim cương 3.00 carat nước D IF"} | duplicate_blocked=False | Result=found=False, count=0
+  - Step 3: action=final_answer | status=completed | Tool=None (final_answer) | Normalized Args=None | duplicate_blocked=False | Result=Đã tổng hợp câu trả lời tiếng Việt.
+
+Seen Actions:
+  1. ('lookup_order', '{"order_id": "HTJ-2026-002", "phone": "0912345678"}')
+  2. ('lookup_inventory', '{"keyword": "kim cương 3.00 carat nước D IF"}')
+
+Câu trả lời hoàn chỉnh:
+Thông tin đơn hàng HTJ:
+- Đơn hàng HTJ-2026-002 (Khách hàng: Trần Quốc Bảo, SĐT: 0912345678):
+  • Sản phẩm: Kim cương rời tự nhiên GIA 0.50 carat Nước D VVS1 (SKU: HTJ-DIA-050-D, Mã GIA: GIA-6482910345)
+  • Trạng thái: Sẵn sàng nhận tại showroom | Dự kiến giao/nhận: 2026-12-15
+  • Tổng giá trị: 68.000.000 VNĐ | Đã thanh toán/cọc: 68.000.000 VNĐ
+  • Ghi chú: Khách nhận trực tiếp tại Showroom HTJ Quận 1, kèm hộp và giấy kiểm định GIA gốc.
+Thông tin tồn kho & sản phẩm HTJ:
+- Hiện chưa tìm thấy sản phẩm có sẵn trong tồn kho khớp với yêu cầu 'kim cương 3.00 carat nước D IF'. HTJ hỗ trợ đặt tìm nguồn viên kim cương kiểm định GIA theo thông số riêng hoặc đặt lịch tư vấn 1-1 tại showroom (custom_booking).
