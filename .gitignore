@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Internal Multi-Agent & Planning Files
+.agents/
+PLAN.md
+REVIEW.md
+REPORT.md
+AGENT_LOG.md
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE & Logs
+.idea/
+.vscode/
+*.log
