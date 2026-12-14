@@ -1,0 +1,67 @@
+[
+  {
+    "order_id": "HTJ-2026-001",
+    "customer_name": "Nguyễn Minh Anh",
+    "phone": "0901234567",
+    "sku": "HTJ-RING-SOL-070",
+    "product_name": "Nhẫn cầu hôn Solitaire Kim cương GIA 0.70 carat Vàng trắng 18K",
+    "gia_report_number": "GIA-6482910412",
+    "total_price_vnd": 98500000,
+    "deposit_vnd": 30000000,
+    "status": "Đang chế tác ổ nhẫn",
+    "expected_delivery": "2026-12-20",
+    "note": "Khắc tên bên trong lòng nhẫn, kiểm tra chuẩn size 11 trước khi giao."
+  },
+  {
+    "order_id": "HTJ-2026-002",
+    "customer_name": "Trần Quốc Bảo",
+    "phone": "0912345678",
+    "sku": "HTJ-DIA-050-D",
+    "product_name": "Kim cương rời tự nhiên GIA 0.50 carat Nước D VVS1",
+    "gia_report_number": "GIA-6482910345",
+    "total_price_vnd": 68000000,
+    "deposit_vnd": 68000000,
+    "status": "Sẵn sàng nhận tại showroom",
+    "expected_delivery": "2026-12-15",
+    "note": "Khách nhận trực tiếp tại Showroom HTJ Quận 1, kèm hộp và giấy kiểm định GIA gốc."
+  },
+  {
+    "order_id": "HTJ-2026-003",
+    "customer_name": "Lê Thảo Vy",
+    "phone": "0987654321",
+    "sku": "HTJ-NECK-HALO-050",
+    "product_name": "Dây chuyền kim cương Halo GIA 0.50 carat Bạch kim Platinum",
+    "gia_report_number": "GIA-7491023856",
+    "total_price_vnd": 79000000,
+    "deposit_vnd": 40000000,
+    "status": "Đang giao bảo hiểm",
+    "expected_delivery": "2026-12-16",
+    "note": "Giao hỏa tốc có niêm phong bảo hiểm tới quận Cầu Giấy, Hà Nội."
+  },
+  {
+    "order_id": "HTJ-2026-004",
+    "customer_name": "Phạm Hoàng Nam",
+    "phone": "0934567890",
+    "sku": "HTJ-WED-PAIR-030",
+    "product_name": "Cặp nhẫn cưới Eternity Kim cương GIA 0.30 carat Vàng hồng 18K",
+    "gia_report_number": "GIA-5398124701",
+    "total_price_vnd": 54000000,
+    "deposit_vnd": 54000000,
+    "status": "Đã hoàn tất",
+    "expected_delivery": "2026-12-05",
+    "note": "Đã bàn giao đầy đủ hóa đơn, thẻ bảo hành trọn đời và chứng thư GIA."
+  },
+  {
+    "order_id": "HTJ-2026-005",
+    "customer_name": "Lê Thảo Vy",
+    "phone": "0987654321",
+    "sku": "HTJ-EAR-STUD-100",
+    "product_name": "Bông tai kim cương Stud GIA 1.00 carat Nước G VS1",
+    "gia_report_number": "GIA-8204561932",
+    "total_price_vnd": 132000000,
+    "deposit_vnd": 50000000,
+    "status": "Đang kiểm định lại trước bàn giao",
+    "expected_delivery": "2026-12-24",
+    "note": "Khách đặt làm quà Giáng sinh, gói quà cao cấp."
+  }
+]
